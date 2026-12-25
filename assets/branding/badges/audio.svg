@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="176" height="22" role="img" aria-label="AudioAdapter: unavailable">
+  <title>AudioAdapter: unavailable</title>
+  <rect width="176" height="22" rx="4" fill="#0F172A" stroke="#263352" stroke-width="1"/>
+  <rect x="92" width="84" height="22" rx="4" fill="#2A2038"/>
+  <text x="46" y="15" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#CBD5E1">AudioAdapter</text>
+  <text x="134" y="15" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600" fill="#C4B5FD">unavailable</text>
+</svg>

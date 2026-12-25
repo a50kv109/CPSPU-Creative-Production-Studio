@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="194" height="22" role="img" aria-label="Gemini API: 403/504 noted">
+  <title>Gemini API: 403/504 noted</title>
+  <rect width="194" height="22" rx="4" fill="#0F172A" stroke="#263352" stroke-width="1"/>
+  <rect x="78" width="116" height="22" rx="4" fill="#342616"/>
+  <text x="39" y="15" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#CBD5E1">Gemini API</text>
+  <text x="136" y="15" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600" fill="#FBBF24">403 / 504 noted</text>
+</svg>

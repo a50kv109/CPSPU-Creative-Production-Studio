@@ -1,0 +1,6 @@
+{
+  "name": "CPSPU Creative Studio",
+  "description": "Рабочая среда для осознанного создания музыкальных и мультимедийных произведений с ИИ: замысел, версии, проверка связности и экспорт промпт-пакетов.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

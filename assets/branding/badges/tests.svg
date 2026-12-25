@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="154" height="22" role="img" aria-label="unit tests: 13/13 pass">
+  <title>unit tests: 13/13 pass</title>
+  <rect width="154" height="22" rx="4" fill="#0F172A" stroke="#263352" stroke-width="1"/>
+  <rect x="74" width="80" height="22" rx="4" fill="#12303D"/>
+  <text x="37" y="15" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#CBD5E1">unit tests</text>
+  <text x="114" y="15" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600" fill="#67C5E8">13/13 pass</text>
+</svg>

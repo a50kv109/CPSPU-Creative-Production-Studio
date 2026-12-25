@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120" width="360" height="120" role="img" aria-label="CPSPU Creative Production SPU emblem">
+  <title>CPSPU — Creative Production SPU</title>
+  <defs>
+    <linearGradient id="cpspu-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D4AF6A" />
+      <stop offset="52%" stop-color="#67C5E8" />
+      <stop offset="100%" stop-color="#9B87F5" />
+    </linearGradient>
+    <linearGradient id="cpspu-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1020" />
+      <stop offset="100%" stop-color="#131B33" />
+    </linearGradient>
+  </defs>
+  <rect width="360" height="120" rx="14" fill="url(#cpspu-bg)" stroke="#24304F" stroke-width="1" />
+  <g fill="none" stroke="url(#cpspu-grad)" stroke-opacity="0.32" stroke-width="1">
+    <path d="M18 46 Q 95 26, 180 46 T 342 46" />
+    <path d="M18 54 Q 95 34, 180 54 T 342 54" />
+    <path d="M18 62 Q 95 42, 180 62 T 342 62" />
+    <path d="M18 70 Q 95 50, 180 70 T 342 70" />
+    <path d="M18 78 Q 95 58, 180 78 T 342 78" />
+  </g>
+  <path d="M24 62 C 36 62, 42 40, 52 38 C 60 36, 62 56, 54 68 C 46 80, 48 92, 58 92 C 66 92, 68 82, 62 76 C 58 72, 64 56, 76 58 C 86 60, 88 76, 98 62 C 106 50, 114 58, 122 62"
+        fill="none" stroke="url(#cpspu-grad)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M238 62 C 246 46, 254 78, 262 62 C 270 42, 278 82, 286 62 C 294 50, 302 74, 310 62 C 318 56, 326 62, 336 62"
+        fill="none" stroke="url(#cpspu-grad)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="106" cy="30" r="1.6" fill="#D4AF6A" opacity="0.85" />
+  <circle cx="256" cy="28" r="1.4" fill="#67C5E8" opacity="0.85" />
+  <circle cx="300" cy="90" r="1.6" fill="#9B87F5" opacity="0.8" />
+  <text x="180" y="69" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="26" font-weight="700" letter-spacing="6" fill="#F1F5F9">CPSPU</text>
+  <text x="180" y="96" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="9.5" letter-spacing="2.4" fill="#94A3B8">WHERE POETRY MEETS MUSIC &amp; TECHNOLOGY</text>
+</svg>
