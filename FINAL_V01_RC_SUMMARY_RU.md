@@ -54,6 +54,12 @@
 - **Разделение ошибок:** неавторизованный `403` (`DIAG-02`) доказывает только доступность сети; пользовательский `403 PERMISSION_DENIED` — это отказ в доступе/правах проекта/ключа (не таймаут и не `Promise.race`); таймауты `status=none` в Phase 6/6.1 — отдельное отсутствие HTTP-ответа (возможно, из-за `thinking_level: high` и/или задержки upstream).
 - **Рекомендуемый вариант (не реализован):** **Вариант A** — остаться на простом серверном **Gemini Developer API (`GEMINI_API_KEY`)** с настраиваемой моделью (`gemini-3.5-flash-lite` как быстрая замена устаревшей `gemini-2.5-flash`, либо `gemini-helium` с явным `thinking_level: 'low'`/`'minimal'`), нативным `timeout_ms` + `retries: { strategy: 'none' }` + `automatic_continuation: false` и обработкой `APIConnectionTimeoutError` → `504`. Перед патчем владельцу рекомендуется проверить права проекта/ключа для `403` без включения платного биллинга.
 
+### Patch 04A — Постпубликационная стабилизация репозитория (без отправки на GitHub)
+- **Сравнение с живым GitHub (`main`, коммит `faff057ea272`):** единственное расхождение между опубликованным репозиторием (`75` файлов) и рабочей копией (`76` файлов) — отсутствие **`bun.lock`** (`67,709` байт) на GitHub. Файлы `package.json`, `README.md` и `.gitignore` совпадали побайтно.
+- **Исправлено / создано:** `package.json` (`cpspu-creative-production-studio` / `0.1.0`), `README.md` (актуализированы метаданные, ссылки на лицензию/CI/Patch 04A), `docs/LICENSING_STATUS.md` (лицензия намеренно не выбрана), `.github/workflows/ci.yml` *(подготовлен, на GitHub Actions ещё не запускался)*, `docs/POST_PUBLICATION/PATCH_04A_REPORT.md`.
+- **Проверено:** `bun install --frozen-lockfile` (`bun v1.4.5`, `11.00ms`, без изменений), `npm test` (`13/13`, `373.24ms`), `npm run lint` (PASS), `npm run build` (`478ms`, 2 неблокирующих предупреждения), `CLIENT_BUNDLE_CLEAN`. Переменная `APP_URL` в `.env.example` не используется в коде (резервная шаблонная).
+- **Важно для владельца:** при синхронизации на GitHub проверьте, что **`bun.lock`** действительно появился в корне `main` (при необходимости загрузите файл вручную через GitHub UI/Git CLI). Выводы Phase 6–6.2 (`403/504`, `AudioAdapter: unavailable`) сохранены без изменений.
+
 ---
 
 ## 4. Итоговый вердикт

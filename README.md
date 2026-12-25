@@ -36,7 +36,7 @@
 Репозиторий предназначен для хранения исходной версии **`CPSPU-Creative-Production-Studio` (`v0.1.0`)** — действующего локального фундамента с прозрачной архитектурой, иммутабельными версиями, слоем творческой связности (CCL), экспортом структурированных промпт-пакетов и честным обозначением границ возможностей.
 
 **Навигация по документации:**
-[Принципы](docs/PRINCIPLES.md) · [Архитектура](docs/ARCHITECTURE.md) · [Творческая модель](docs/CREATIVE_MODEL.md) · [CCL](docs/CCL.md) · [Roadmap](docs/ROADMAP.md) · [ADR](docs/DECISIONS/README.md) · [Матрица тестов](docs/TEST_CASES/CORE_AND_RUNTIME_MATRIX.md) · [Технический пакет `FINAL_V01`](docs/FINAL_V01/01_CPSPU_SYSTEM_OVERVIEW.md)
+[Принципы](docs/PRINCIPLES.md) · [Архитектура](docs/ARCHITECTURE.md) · [Творческая модель](docs/CREATIVE_MODEL.md) · [CCL](docs/CCL.md) · [Roadmap](docs/ROADMAP.md) · [ADR](docs/DECISIONS/README.md) · [Матрица тестов](docs/TEST_CASES/CORE_AND_RUNTIME_MATRIX.md) · [Технический пакет `FINAL_V01`](docs/FINAL_V01/01_CPSPU_SYSTEM_OVERVIEW.md) · [Patch 04A](docs/POST_PUBLICATION/PATCH_04A_REPORT.md)
 
 ---
 
@@ -150,9 +150,10 @@ CPSPU-Creative-Production-Studio/
 - **Build & Tooling:** Vite `^8.3.0`, `@vitejs/plugin-react` `^6.1.1`, TypeScript `^7.0.2`, `tsx` `^4.21.0`, `esbuild` `^0.25.0`, `autoprefixer` `^10.4.21`
 - **Backend:** Express `^4.21.2`, `dotenv` `^17.2.3`, `@google/genai` `^2.4.0` *(установлена `2.32.0`, строго на сервере)*
 - **Tests:** встроенный `node:test` через `tsx --test src/core/core.test.ts`
-- **Lockfile:** `bun.lock` (`67,709` байт)
+- **Lockfile:** `bun.lock` (`67,709` байт — присутствует в рабочей копии; после Patch 04A требуется явно убедиться, что файл синхронизирован на GitHub `main`)
+- **CI (подготовлен):** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) — минимальный workflow (frozen Bun install, `npm test`, `npm run lint`, `npm run build`); *на GitHub Actions ещё не запускался*
 
-*Примечание по упаковке:* в `package.json` пока сохранены шаблонные значения `"name": "react-example"` и `"version": "0.0.0"`.
+*Метаданные пакета (Patch 04A):* `package.json` обновлён до `"name": "cpspu-creative-production-studio"` и `"version": "0.1.0"`.
 
 ---
 
@@ -222,7 +223,7 @@ NODE_ENV=production npm run start
 - **Только локальное хранение:** данные живут в `localStorage` одного браузера (~5 МБ), без облачной синхронизации и без встроенного UI для экспорта/восстановления ключа `cpspu_studio_projects_v01_backup`.
 - **Базовая просодия (`built_in_rules`):** нет словарей ударений/морфологии и движка рифм.
 - **Ограничения AI и сервера:** `403`/`504` на живых вызовах Gemini (см. выше), in-memory rate-limit сбрасывается при рестарте, `Promise.race` без `AbortSignal`, импорт с совпадающим `passport.id` заменяет проект без диалога подтверждения.
-- **Прочее:** `nosniff` выставляется только на `/api/*`; кнопка «Проверить статус» в `Music Studio` вызывает `501` в консоли браузера; два неблокирующих предупреждения `vite build` (`__dirname` и чанк `637.16 kB`); шаблонные `name`/`version` в `package.json`; нет автоматизированных E2E-тестов в CI.
+- **Прочее:** `nosniff` выставляется только на `/api/*`; кнопка «Проверить статус» в `Music Studio` вызывает `501` в консоли браузера; два неблокирующих предупреждения `vite build` (`__dirname` и чанк `637.16 kB`); `bun.lock` отсутствовал в первой публикации на GitHub (см. [Patch 04A](docs/POST_PUBLICATION/PATCH_04A_REPORT.md)); нет автоматизированных E2E-тестов.
 
 Полный реестр — в [`docs/FINAL_V01/09_CPSPU_KNOWN_LIMITATIONS.md`](docs/FINAL_V01/09_CPSPU_KNOWN_LIMITATIONS.md) и [`docs/FINAL_V01/15_RUNTIME_ISSUE_REGISTER.md`](docs/FINAL_V01/15_RUNTIME_ISSUE_REGISTER.md).
 
@@ -250,7 +251,7 @@ NODE_ENV=production npm run start
 
 ## 15. Лицензия
 
-Лицензия репозитория **пока не определена** (файл `LICENSE` отсутствует). До явного выбора и публикации лицензии владельцем проекта все права сохраняются за автором проекта.
+Лицензия репозитория **пока не определена** (файл `LICENSE` намеренно отсутствует). До явного выбора и публикации лицензии владельцем проекта код, документацию и графические материалы не следует считать свободно распространяемыми или разрешёнными для произвольной переработки. Подробнее — в [`docs/LICENSING_STATUS.md`](docs/LICENSING_STATUS.md).
 
 ---
 
