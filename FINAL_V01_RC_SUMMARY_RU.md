@@ -60,6 +60,14 @@
 - **Проверено:** `bun install --frozen-lockfile` (`bun v1.4.5`, `11.00ms`, без изменений), `npm test` (`13/13`, `373.24ms`), `npm run lint` (PASS), `npm run build` (`478ms`, 2 неблокирующих предупреждения), `CLIENT_BUNDLE_CLEAN`. Переменная `APP_URL` в `.env.example` не используется в коде (резервная шаблонная).
 - **Важно для владельца:** при синхронизации на GitHub проверьте, что **`bun.lock`** действительно появился в корне `main` (при необходимости загрузите файл вручную через GitHub UI/Git CLI). Выводы Phase 6–6.2 (`403/504`, `AudioAdapter: unavailable`) сохранены без изменений.
 
+### Patch 04B — Восстановление `bun.lock` и проверка GitHub Actions
+- **Исходное состояние GitHub (`main`, коммит `b7b182da4e2e`):** `78` файлов на GitHub против `79` локально — отсутствует только **`bun.lock`**. `package.json` (`cpspu-creative-production-studio` / `0.1.0`), `.gitignore` и `.github/workflows/ci.yml` совпадают побайтно. `.gitignore` не блокирует `bun.lock`.
+- **Локальный `bun.lock` (восстановлен из корня проекта, не перегенерирован):** `67,709` байт, `lockfileVersion: 2`, `configVersion: 1`, `289` пакетов, SHA-256 `6a04cc9597df…`, точное совпадение `9/9` `dependencies` и `9/9` `devDependencies` с `package.json`, секретов нет.
+- **Локальные проверки (`bun 1.4.5`, Node `v22.24.0`):** `bun install --frozen-lockfile` (`EXIT=0`, `12.00ms`, SHA-256 без изменений), `npm test` (`13/13`, `398.05ms`), `npm run lint` (`EXIT=0`), `npm run build` (`471ms`, 2 прежних предупреждения).
+- **GitHub Actions (реальный запуск `#1`, `51832633945` на `b7b182da4e2e`):** `completed` / **`success`** (`26s`, все шаги `success`, включая `Install dependencies (frozen lockfile)`). **Важная находка:** в Bun `1.4.5` вызов `bun install --frozen-lockfile` при полном отсутствии `bun.lock` всё равно возвращает код `0` (проверено в чистой временной директории), поэтому этот зелёный запуск ещё не подтверждает воспроизводимую установку по lock-файлу.
+- **Синхронизация с GitHub (блокер):** в среде AI Studio нет `.git` и учётных данных GitHub (`GITHUB_TOKEN`/`GH_TOKEN`/`.git-credentials`/`.netrc`), а встроенный экспортёр дважды пропустил `bun.lock`. Отправка не выполнена; требуется ручная загрузка `/bun.lock` в корень `main` и проверка нового запуска CI.
+- **Вердикт Patch 04B:** **`PATCH 04B BLOCKED`** (подробности: `docs/POST_PUBLICATION/PATCH_04B_REPORT.md`).
+
 ---
 
 ## 4. Итоговый вердикт
